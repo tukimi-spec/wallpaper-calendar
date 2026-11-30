@@ -7,7 +7,7 @@
 <meta name="description" content="自分のイラストや写真で、スマホ・PCの待ち受けカレンダーを作れるツール">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&family=Kaisei+Decol:wght@400;700&family=Dela+Gothic+One&family=DotGothic16&family=Yusei+Magic&family=M+PLUS+Rounded+1c:wght@500;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Josefin+Sans:wght@400;600&family=Pacifico&family=Caveat:wght@500;700&family=Dancing+Script:wght@500;700&family=Kalam:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&family=Kaisei+Decol:wght@400;700&family=Dela+Gothic+One&family=DotGothic16&family=Yusei+Magic&family=M+PLUS+Rounded+1c:wght@500;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Josefin+Sans:wght@400;600&family=Pacifico&family=Caveat:wght@500;700&family=Dancing+Script:wght@500;700&family=Kalam:wght@300;400&family=Yomogi&family=Fredoka:wght@500;600&family=Cormorant+Garamond:wght@500;600&display=swap">
 <style>
   /* Layout: preview pinned on the left (top on phones), controls scroll beside it */
   :root {
@@ -53,6 +53,16 @@
   .chip:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .btn { font: inherit; font-weight: 700; border: none; border-radius: 10px; padding: 12px 14px; cursor: pointer; background: var(--accent); color: var(--accent-ink); flex: 1; }
   .btn.sub { background: var(--chip); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+  .device { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+  .device button { font: inherit; border: none; border-radius: 9px; padding: 10px 8px; cursor: pointer; background: transparent; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .device button b { font-size: 15px; }
+  .device button span { font-size: 11px; color: var(--muted); }
+  .device button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .device button[aria-pressed="true"] span { color: var(--accent-ink); opacity: .85; }
+  .tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .tpl { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); border-radius: 10px; padding: 4px 4px 6px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: center; }
+  .tpl img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; display: block; background: #fff; }
+  .tpl:hover { border-color: var(--accent); }
   .thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .thumb { position: relative; width: 64px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -84,6 +94,17 @@
   </section>
 
   <section class="panel" aria-label="設定">
+    <div class="device" role="group" aria-label="作る画像の種類">
+      <button type="button" id="devPhone"><b>スマホ用</b><span>iPhone・Android・iPad</span></button>
+      <button type="button" id="devPc"><b>PC用</b><span>パソコンの壁紙</span></button>
+    </div>
+
+    <details open>
+      <summary>0. テンプレートから始める</summary>
+      <div class="tpls" id="tpls"></div>
+      <p class="note">写真がなくても試せます。選ぶとお試し用のイラストとデザインが入ります。あとから自分の画像に差し替えてもOKです。</p>
+    </details>
+
     <details open>
       <summary>1. 写真・イラスト</summary>
       <label class="file">＋ 画像を選ぶ（複数OK）<input id="files" type="file" accept="image/*" multiple></label>
@@ -119,7 +140,8 @@
         <select id="bgType"><option value="solid">単色</option><option value="gradient">グラデーション</option><option value="pattern">柄</option></select></div>
       <div class="row"><label for="pattern">柄</label><select id="pattern">
         <option value="dots">ドット</option><option value="stripes">ストライプ</option><option value="check">ギンガムチェック</option>
-        <option value="grid">方眼</option><option value="flowers">小花</option><option value="stars">星</option><option value="hearts">ハート</option><option value="paper">紙の質感</option><option value="kraft">クラフト紙</option></select></div>
+        <option value="grid">方眼</option><option value="flowers">小花</option><option value="stars">星</option><option value="hearts">ハート</option><option value="paper">紙の質感</option><option value="kraft">クラフト紙</option><option value="sparkles">キラキラ</option></select></div>
+      <div class="row"><label for="ground">地面の帯</label><select id="ground"><option value="0">なし</option><option value="1">あり</option></select><input id="groundColor" type="color" aria-label="地面の色"></div>
       <div class="row"><label>色</label><input id="bg1" type="color" aria-label="背景色1"><input id="bg2" type="color" aria-label="背景色2"></div>
       <div class="row"><label for="snow">雪</label><input id="snow" type="range" min="0" max="3" step="0.1"></div>
       <div class="row"><label for="pscale">柄の大きさ</label><input id="pscale" type="range" min="0.5" max="2.5" step="0.05"></div>
@@ -131,10 +153,12 @@
       <div class="row"><label for="weekStart">週の始まり</label><select id="weekStart"><option value="0">日曜</option><option value="1">月曜</option></select></div>
       <div class="row"><label for="pos">位置</label><select id="pos">
         <option value="top">上</option><option value="center">中央</option><option value="bottom">下</option><option value="left">左</option><option value="right">右</option></select></div>
-      <div class="row"><label for="calScale">大きさ</label><input id="calScale" type="range" min="0.5" max="1.4" step="0.01"></div>
+      <div class="row"><label for="calScale">大きさ</label><input id="calScale" type="range" min="0.5" max="2" step="0.01"></div>
       <div class="row"><label for="titleFmt">月の表記</label><select id="titleFmt">
-        <option value="num">12</option><option value="jp">12月</option><option value="en">December</option><option value="enShort">DEC.</option><option value="script">12 ＋ 筆記体（レトロ）</option></select></div>
-      <div class="row"><label for="weekFmt">曜日の表記</label><select id="weekFmt"><option value="jp">日 月 火</option><option value="en">S M T</option><option value="en3">SUN MON</option><option value="enCap">Sun Mon</option></select></div>
+        <option value="num">12</option><option value="jp">12月</option><option value="en">December</option><option value="enShort">DEC.</option><option value="script">12 ＋ 筆記体（レトロ）</option><option value="jpCenter">12月（中央に大きく）</option><option value="yearBig">2026 ＋ 大きな数字</option><option value="yearEn">2026 ＋ January（左寄せ）</option><option value="dual">12月 ＋ DECEMBER</option></select></div>
+      <div class="row"><label for="grid">日付の形</label><select id="grid"><option value="plain">数字だけ</option><option value="table">罫線つきの表</option><option value="planner">書き込めるマス目</option></select></div>
+      <div class="row"><label>月の文字色</label><input id="titleColor" type="color" aria-label="月の文字色"><span class="note">英字</span><input id="accentColor" type="color" aria-label="英字の月名の色"><select id="outlineOn" aria-label="縁取り"><option value="0">縁取りなし</option><option value="1">縁取りあり</option></select><input id="outlineColor" type="color" aria-label="縁取りの色"></div>
+      <div class="row"><label for="weekFmt">曜日の表記</label><select id="weekFmt"><option value="jp">日 月 火</option><option value="en">S M T</option><option value="en3">SUN MON</option><option value="enCap">Sun Mon</option><option value="enLower">sun mon</option></select></div>
       <div class="row"><label for="deco">月名の飾り</label><select id="deco"><option value="none">なし</option><option value="berries">ベリー</option><option value="stars">星</option><option value="flowers">小花</option><option value="hearts">ハート</option></select></div>
       <div class="row"><label for="holidays">祝日</label><select id="holidays"><option value="1">色を付ける</option><option value="0">付けない</option></select></div>
       <div class="row"><label>カード</label><input id="cardColor" type="color" aria-label="カードの色"><input id="cardAlpha" type="range" min="0" max="1" step="0.01" aria-label="カードの不透明度"></div>
@@ -168,12 +192,12 @@
 <script>
 (() => {
   const SIZES = {
-    iphone:  { label: 'iPhone（1179×2556）', w: 1179, h: 2556, phone: true },
-    android: { label: 'Android（1080×2400）', w: 1080, h: 2400, phone: true },
-    ipad:    { label: 'iPad（1640×2360）', w: 1640, h: 2360, phone: true },
-    pc:      { label: 'PC（1920×1080）', w: 1920, h: 1080 },
-    pc4k:    { label: 'PC 4K（3840×2160）', w: 3840, h: 2160 },
-    square:  { label: 'SNS用 正方形（1080×1080）', w: 1080, h: 1080 },
+    iphone:  { label: 'iPhone（1179×2556）', w: 1179, h: 2556, phone: true, dev: 'phone' },
+    android: { label: 'Android（1080×2400）', w: 1080, h: 2400, phone: true, dev: 'phone' },
+    ipad:    { label: 'iPad（1640×2360）', w: 1640, h: 2360, phone: true, dev: 'phone' },
+    pc:      { label: 'PC（1920×1080）', w: 1920, h: 1080, dev: 'pc' },
+    pc4k:    { label: 'PC 4K（3840×2160）', w: 3840, h: 2160, dev: 'pc' },
+    square:  { label: 'SNS用 正方形（1080×1080）', w: 1080, h: 1080, dev: 'phone' },
   };
   const FONTS = [
     ['Zen Maru Gothic', '丸ゴシック'], ['M PLUS Rounded 1c', 'まるっとゴシック'], ['Shippori Mincho', '明朝'],
@@ -181,8 +205,9 @@
     ['DotGothic16', 'ドット'], ['Playfair Display', 'Playfair（欧文）'], ['Josefin Sans', 'Josefin（欧文）'],
     ['Pacifico', 'Pacifico（欧文）'], ['Caveat', 'Caveat（欧文手書き）'],
     ['Dancing Script', 'Dancing Script（欧文筆記体）'], ['Kalam', 'Kalam（欧文手書き・細）'],
+    ['Yomogi', 'よもぎ（ゆる手書き）'], ['Fredoka', 'Fredoka（欧文まる）'], ['Cormorant Garamond', 'Cormorant（欧文セリフ）'],
   ];
-  const LAYOUTS = [['1', '1枚'], ['2v', '上下2枚'], ['2h', '左右2枚'], ['3', '3枚'], ['4', '4枚'], ['polaroid', 'ポラロイド'], ['blend', '1枚・紙になじませる']];
+  const LAYOUTS = [['1', '1枚'], ['2v', '上下2枚'], ['2h', '左右2枚'], ['3', '3枚'], ['4', '4枚'], ['polaroid', 'ポラロイド'], ['blend', '1枚・紙になじませる'], ['sticker', '透過イラスト1枚'], ['mascot', '左下にキャラ（PC）'], ['split', '左右2分割（PC）']];
   const THEMES = {
     adult: { name: 'シンプル大人', s: { layout: '1', frame: 'none', radius: 0, margin: 0, gap: 1, shadow: false, photoArea: 'full',
       bg: { type: 'solid', c1: '#e6e2dc', c2: '#b9b2a8', pattern: 'paper', pscale: 1 },
@@ -214,23 +239,67 @@
       cal: { titleFmt: 'script', weekFmt: 'enCap', pos: 'bottom', scale: 1, holidays: false, cardColor: '#ffffff', cardAlpha: 0, textColor: '#fbf4ea',
         sunColor: '#fbf4ea', satColor: '#fbf4ea', markShape: 'circle', markColor: '#b3362d', deco: 'berries' },
       fonts: { title: 'Dancing Script', body: 'Kalam' }, msg: { color: '#fbf4ea' } } },
+    tableRed: { name: 'ポップな表', dev: 'phone', s: { layout: 'sticker', frame: 'none', radius: 0, margin: 4, gap: 1.5, shadow: false, photoArea: 'avoid',
+      bg: { type: 'pattern', c1: '#c94b47', c2: '#f6d9a8', pattern: 'sparkles', pscale: 1 },
+      cal: { titleFmt: 'jpCenter', grid: 'table', weekFmt: 'en3', pos: 'bottom', scale: 1.04, cardColor: '#fbf3e6', cardAlpha: 1, textColor: '#5b3b31',
+        titleColor: '#fbf3e6', outlineOn: true, outlineColor: '#7a2420', sunColor: '#e0607e', satColor: '#4a78c0', markShape: 'heart', markColor: '#e0607e' },
+      fonts: { title: 'M PLUS Rounded 1c', body: 'M PLUS Rounded 1c' }, msg: { color: '#fbf3e6' } } },
+    handMini: { name: 'ゆる手書き', dev: 'phone', s: { layout: 'sticker', frame: 'none', radius: 0, margin: 7, gap: 1.5, shadow: false, photoArea: 'avoid',
+      bg: { type: 'solid', c1: '#f9dbe0', c2: '#f1b8c2', pattern: 'dots', pscale: 1 },
+      cal: { titleFmt: 'yearBig', grid: 'plain', weekFmt: 'enLower', weekStart: 1, pos: 'bottom', scale: 0.92, cardColor: '#ffffff', cardAlpha: 0, textColor: '#2a2a2a',
+        titleColor: '#1f1f1f', sunColor: '#e5484d', satColor: '#3d6fd8', markShape: 'heart', markColor: '#f07f95' },
+      fonts: { title: 'Yomogi', body: 'Yomogi' }, msg: { color: '#2a2a2a' } } },
+    planner: { name: '手帳', dev: 'pc', s: { layout: 'mascot', frame: 'none', radius: 0, margin: 0, gap: 1, shadow: false, photoArea: 'full',
+      bg: { type: 'solid', c1: '#f4f2ed', c2: '#d9d2c3', pattern: 'paper', pscale: 1, ground: true, groundColor: '#b9a684' },
+      cal: { titleFmt: 'dual', grid: 'planner', weekFmt: 'en3', pos: 'right', scale: 1.75, cardColor: '#ffffff', cardAlpha: 1, textColor: '#6b6349',
+        titleColor: '#7d7350', accent: '#f08a4b', sunColor: '#f08a4b', satColor: '#4a78b0', markShape: 'circle', markColor: '#f6c39c' },
+      fonts: { title: 'M PLUS Rounded 1c', body: 'Fredoka' }, msg: { color: '#6b6349' } } },
+    split: { name: '2分割', dev: 'pc', s: { layout: 'split', frame: 'none', radius: 0, margin: 0, gap: 1, shadow: false, photoArea: 'full',
+      bg: { type: 'solid', c1: '#ffffff', c2: '#f3e3e6', pattern: 'paper', pscale: 1, ground: true, groundColor: '#efa5b6' },
+      cal: { titleFmt: 'yearEn', grid: 'plain', weekFmt: 'en', pos: 'left', scale: 1, cardColor: '#ffffff', cardAlpha: 0, textColor: '#222222',
+        titleColor: '#1c1c1c', sunColor: '#e3809b', satColor: '#222222', markShape: 'circle', markColor: '#f3c2cf' },
+      fonts: { title: 'Cormorant Garamond', body: 'Cormorant Garamond' }, msg: { color: '#222222' } } },
+    wa: { name: '和モダン', s: { layout: '2h', frame: 'white', radius: 1, margin: 5, gap: 2, shadow: true, photoArea: 'avoid',
+      bg: { type: 'pattern', c1: '#f3eadb', c2: '#b39a72', pattern: 'paper', pscale: 1 },
+      cal: { titleFmt: 'jp', grid: 'plain', weekFmt: 'jp', cardColor: '#fffaf1', cardAlpha: 0.92, textColor: '#3a2a22', sunColor: '#c0392b', satColor: '#2f5d8a', markShape: 'circle', markColor: '#c0392b' },
+      fonts: { title: 'Shippori Mincho', body: 'Shippori Mincho' }, msg: { color: '#3a2a22' } } },
+    xmas: { name: 'クリスマス', s: { layout: '1', frame: 'none', radius: 0, margin: 0, gap: 1, shadow: false, photoArea: 'full', snow: 0.8,
+      bg: { type: 'solid', c1: '#5a1414', c2: '#2f0b0b', pattern: 'paper', pscale: 1 },
+      cal: { titleFmt: 'script', grid: 'plain', weekFmt: 'enCap', cardColor: '#4a1010', cardAlpha: 0.58, textColor: '#fff6ec', sunColor: '#ffb6a8', satColor: '#fff6ec', deco: 'berries', markShape: 'star', markColor: '#e8b64a' },
+      fonts: { title: 'Dancing Script', body: 'Kalam' }, msg: { color: '#fff6ec' } } },
   };
+  const TEMPLATES = [
+    { name: 'ゆる手書き', dev: 'phone', files: ['tpl-01-animals'], theme: 'handMini' },
+    { name: 'ポップな表', dev: 'phone', files: ['tpl-02-poodle'], theme: 'tableRed' },
+    { name: '2匹のプードル', dev: 'phone', files: ['tpl-04-poodles'], theme: 'handMini', set: { bg: { c1: '#dcebf3' }, cal: { sunColor: '#e5484d', satColor: '#2f6fd0' } } },
+    { name: 'クラフト紙レトロ', dev: 'phone', files: ['tpl-01-animals'], theme: 'kraft' },
+    { name: '初詣', dev: 'phone', files: ['tpl-06-hatsumode-a', 'tpl-07-hatsumode-b'], theme: 'wa', set: { layout: '2h' }, month: 1 },
+    { name: 'クリスマス', dev: 'phone', files: ['tpl-10-xmas-poodles'], theme: 'xmas', month: 12 },
+    { name: '柴犬の手帳', dev: 'pc', files: ['tpl-03-shiba'], theme: 'planner' },
+    { name: 'カフェの午後', dev: 'pc', files: ['tpl-05-cafe-girl'], theme: 'split' },
+    { name: '初詣', dev: 'pc', files: ['tpl-08-hatsumode-c', 'tpl-09-hatsumode-d'], theme: 'wa', set: { layout: '2v', margin: 4, cal: { pos: 'right', scale: 1.05 } }, month: 1 },
+    { name: 'クリスマス', dev: 'pc', files: ['tpl-10-xmas-poodles'], theme: 'split', set: { bg: { c1: '#faf5ee', ground: false }, cal: { sunColor: '#b3362d', titleColor: '#5a1414', textColor: '#3a2a22' } }, month: 12 },
+    { name: '手帳（プードル）', dev: 'pc', files: ['tpl-02-poodle'], theme: 'planner', set: { bg: { c1: '#f3f6f8', groundColor: '#c8d9c2' }, cal: { titleColor: '#4f6b78', accent: '#e58aa0', textColor: '#4f5b60' } } },
+  ];
   const EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const WEEK = { enCap: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], jp: ['日','月','火','水','木','金','土'], en: ['S','M','T','W','T','F','S'], en3: ['SUN','MON','TUE','WED','THU','FRI','SAT'] };
+  const WEEK = { enLower: ['sun','mon','tue','wed','thu','fri','sat'], enCap: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], jp: ['日','月','火','水','木','金','土'], en: ['S','M','T','W','T','F','S'], en3: ['SUN','MON','TUE','WED','THU','FRI','SAT'] };
 
   const now = new Date();
   const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
   const defaults = () => ({
-    theme: 'vintage', size: 'iphone', blend: 'normal', snow: 0, layout: 'polaroid', photoArea: 'avoid', margin: 5, gap: 2, radius: 1, frame: 'polaroid', shadow: true,
-    bg: { type: 'pattern', c1: '#ecdcbf', c2: '#a88a5c', pattern: 'paper', pscale: 1 },
+    theme: 'vintage', device: 'phone', size: 'iphone', blend: 'normal', snow: 0, layout: 'polaroid', photoArea: 'avoid', margin: 5, gap: 2, radius: 1, frame: 'polaroid', shadow: true,
+    bg: { type: 'pattern', c1: '#ecdcbf', c2: '#a88a5c', pattern: 'paper', pscale: 1, ground: false, groundColor: '#b9a684' },
     cal: { year: nextMonth.getFullYear(), month: nextMonth.getMonth() + 1, weekStart: 0, pos: 'bottom', scale: 1, titleFmt: 'jp', weekFmt: 'jp',
-      holidays: true, cardColor: '#f6ecd8', cardAlpha: 0.88, textColor: '#4a3a2a', sunColor: '#a8432f', satColor: '#3f5f73', marks: '', markShape: 'star', markColor: '#c9932e', deco: 'none' },
+      holidays: true, cardColor: '#f6ecd8', cardAlpha: 0.88, textColor: '#4a3a2a', sunColor: '#a8432f', satColor: '#3f5f73', marks: '', markShape: 'star', markColor: '#c9932e', deco: 'none',
+      grid: 'plain', titleColor: '', accent: '#f08a4b', outlineOn: false, outlineColor: '#7a2420' },
     fonts: { title: 'Kaisei Decol', body: 'Klee One' },
     msg: { text: '', pos: 'cal', color: '#4a3a2a', size: 1 }, guide: true,
   });
   let S = defaults();
   try { const saved = JSON.parse(localStorage.getItem('wpcal-settings') || 'null'); if (saved) S = deepMerge(defaults(), saved); } catch (e) {}
   function deepMerge(a, b) { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) a[k] = deepMerge(a[k] || {}, b[k]); else a[k] = b[k]; } return a; }
+  if (!SIZES[S.size]) S.size = 'iphone';
+  S.device = SIZES[S.size].dev;
   function persist() { try { localStorage.setItem('wpcal-settings', JSON.stringify(S)); } catch (e) {} }
 
   // photos live only in memory
@@ -271,16 +340,19 @@
     else base = (P === 'left' || P === 'right') ? W * 0.56 : W * 0.84;
     const cw = base * S.cal.scale;
     const rows = weeksInMonth();
-    const sc_ = S.cal.titleFmt === 'script';
-    const ch = cw * (0.06 * 2 + (sc_ ? 0.36 : 0.17) + 0.085 + rows * (sc_ ? 0.1 : 0.115));
+    const ch = cw * (0.06 * 2 + headH() + weekH() + rows * rowH());
     let x = (W - cw) / 2, y;
     const mx = W * 0.05;
     if (P === 'top') y = ph ? H * 0.29 : H * 0.07;
     else if (P === 'bottom') y = H - ch - (ph ? H * 0.11 : H * 0.09);
     else y = (H - ch) / 2;
     if (P === 'left') x = mx; if (P === 'right') x = W - cw - mx;
+    if (S.layout === 'split' && landscape) { const w2 = W * 0.34 * S.cal.scale, h2 = w2 / cw * ch; return { x: W * 0.25 - w2 / 2, y: (H - h2) / 2, w: w2, h: h2, rows }; }
     return { x, y, w: cw, h: ch, rows };
   }
+  function headH() { return { script: .36, jpCenter: .21, yearBig: .34, yearEn: .27, dual: .17 }[S.cal.titleFmt] || .17; }
+  function weekH() { return S.cal.grid === 'plain' ? .085 : .075; }
+  function rowH() { return S.cal.grid === 'planner' ? .1 : S.cal.grid === 'table' ? .095 : S.cal.titleFmt === 'script' ? .1 : .115; }
   function weeksInMonth() {
     const { year, month, weekStart } = S.cal;
     const first = (new Date(year, month - 1, 1).getDay() - weekStart + 7) % 7;
@@ -307,7 +379,9 @@
     const g = Math.min(W, H) * S.gap / 100, L = S.layout, land = a.w > a.h;
     const R = (x, y, w, h, rot = 0) => ({ x: a.x + x * a.w, y: a.y + y * a.h, w: w * a.w, h: h * a.h, rot });
     const gx = g / a.w, gy = g / a.h;
-    if (L === '1' || L === 'blend') return [R(0, 0, 1, 1)];
+    if (L === '1' || L === 'blend' || L === 'sticker') return [R(0, 0, 1, 1)];
+    if (L === 'split') return land ? [{ x: W / 2, y: 0, w: W / 2, h: H, rot: 0 }] : [R(0, 0, 1, 1)];
+    if (L === 'mascot') { const cb = calBox(W, H); return [{ x: W * .02, y: H * .18, w: Math.max(W * .2, Math.min(cb.x - W * .04, W * .4)), h: H * .76, rot: 0 }]; }
     if (L === '2v') return [R(0, 0, 1, (1 - gy) / 2), R(0, (1 + gy) / 2, 1, (1 - gy) / 2)];
     if (L === '2h') return [R(0, 0, (1 - gx) / 2, 1), R((1 + gx) / 2, 0, (1 - gx) / 2, 1)];
     if (L === '3') return land
@@ -378,6 +452,14 @@
     } else if (pattern === 'hearts') {
       const s = 110 * u; ctx.globalAlpha = .7;
       for (let y = 0, row = 0; y < H + s; y += s, row++) for (let x = (row % 2) * s / 2; x < W + s; x += s) { heartPath(ctx, x, y, 26 * u); ctx.fill(); }
+    } else if (pattern === 'sparkles') {
+      ctx.globalAlpha = .85;
+      for (let i = 0; i < W * H / (52000 * u * u); i++) {
+        const x = r() * W, y = r() * H, k = r();
+        if (k < .5) { starPath(ctx, x, y, (10 + r() * 12) * u, 4, .3); ctx.fill(); }
+        else if (k < .8) { ctx.beginPath(); ctx.arc(x, y, (3 + r() * 3) * u, 0, 7); ctx.fill(); }
+        else { ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(x - 8 * u, y); ctx.lineTo(x + 8 * u, y); ctx.moveTo(x, y - 8 * u); ctx.lineTo(x, y + 8 * u); ctx.stroke(); }
+      }
     } else if (pattern === 'kraft') {
       for (let i = 0; i < 260; i++) { ctx.globalAlpha = .04; ctx.fillStyle = r() < .8 ? c2 : '#e9c9a0'; ctx.beginPath(); ctx.arc(r() * W, r() * H, (60 + r() * 220) * u, 0, 7); ctx.fill(); }
       ctx.lineWidth = Math.max(1, 1.4 * u);
@@ -394,6 +476,41 @@
       g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, rgba(c2, .35)); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
     ctx.restore();
+  }
+
+  function drawGround(ctx, x0, W, H, color) {
+    const u = Math.min(W, H) / 1080, top = H * (W > H ? 0.8 : 0.87), r = rng(5);
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x0, H);
+    for (let x = x0; x <= x0 + W + 40 * u; x += 40 * u) ctx.lineTo(x, top + (r() - .5) * 10 * u);
+    ctx.lineTo(x0 + W, H); ctx.closePath(); ctx.fill(); ctx.clip();
+    for (let i = 0; i < W * (H - top) / (260 * u * u); i++) { ctx.globalAlpha = .08 + r() * .12; ctx.fillStyle = r() < .5 ? '#000000' : '#ffffff'; const s = (1 + r() * 3) * u; ctx.fillRect(x0 + r() * W, top + r() * (H - top), s, s); }
+    ctx.restore();
+  }
+
+  function isTransparent(ph) { return !!(ph && ph.transparent); }
+  function drawSticker(ctx, rect, i, W, H, align) {
+    const sl = slots[i] || (slots[i] = { zoom: 1, ox: 0, oy: 0 }), u = Math.min(W, H) / 1080;
+    const ph = photos.length ? photos[i % photos.length] : null;
+    if (!ph) {
+      ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.setLineDash([14 * u, 10 * u]); ctx.lineWidth = 3 * u;
+      rr(ctx, rect.x + 20 * u, rect.y + 20 * u, rect.w - 40 * u, rect.h - 40 * u, 24 * u); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.font = `600 ${34 * u}px "Zen Maru Gothic"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('イラストを追加', rect.x + rect.w / 2, rect.y + rect.h / 2); ctx.restore(); return;
+    }
+    const im = ph.img, sc = Math.min(rect.w / im.width, rect.h / im.height) * sl.zoom, dw = im.width * sc, dh = im.height * sc;
+    const x = rect.x + (align === 'left' ? 0 : (rect.w - dw) / 2) + sl.ox * rect.w, y = rect.y + (rect.h - dh) + sl.oy * rect.h;
+    ctx.drawImage(im, x, y, dw, dh);
+  }
+  function drawSplitPanel(ctx, rect, i, W, H) {
+    const ph = photos.length ? photos[i % photos.length] : null;
+    ctx.save(); ctx.fillStyle = S.bg.c2; ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    if (S.bg.ground) drawGround(ctx, rect.x, rect.w, H, S.bg.groundColor);
+    ctx.restore();
+    if (!ph || isTransparent(ph)) { const m = rect.w * 0.08; drawSticker(ctx, { x: rect.x + m, y: rect.y + m, w: rect.w - 2 * m, h: rect.h * (S.bg.ground ? 0.9 : 0.92) - m }, i, W, H, 'center'); return; }
+    const sl = slots[i] || (slots[i] = { zoom: 1, ox: 0, oy: 0 }), im = ph.img;
+    const sc = Math.max(rect.w / im.width, rect.h / im.height) * sl.zoom, dw = im.width * sc, dh = im.height * sc;
+    ctx.save(); ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.w, rect.h); ctx.clip();
+    ctx.drawImage(im, rect.x + (rect.w - dw) / 2 + sl.ox * rect.w, rect.y + (rect.h - dh) / 2 + sl.oy * rect.h, dw, dh); ctx.restore();
   }
 
   function drawBlend(ctx, rect, i, W, H) {
@@ -461,6 +578,9 @@
 
   function drawPhoto(ctx, rect, i, W, H) {
     if (S.layout === 'blend') return drawBlend(ctx, rect, i, W, H);
+    if (S.layout === 'sticker') return drawSticker(ctx, rect, i, W, H, 'center');
+    if (S.layout === 'mascot') return drawSticker(ctx, rect, i, W, H, 'left');
+    if (S.layout === 'split' && W > H) return drawSplitPanel(ctx, rect, i, W, H);
     const u = Math.min(W, H) / 1080, sl = slots[i] || (slots[i] = { zoom: 1, ox: 0, oy: 0 });
     const ph = photos.length ? photos[i % photos.length] : null;
     const fr = S.frame, rad = Math.min(W, H) * S.radius / 100;
@@ -498,7 +618,8 @@
   function drawCalendar(ctx, cb, W, H) {
     const C = S.cal, p = cb.w * 0.06, u = cb.w;
     ctx.save();
-    if (C.cardAlpha > 0.01) {
+    const boxed = C.grid === 'table' || C.grid === 'planner';
+    if (C.cardAlpha > 0.01 && !boxed) {
       ctx.fillStyle = rgba(C.cardColor, C.cardAlpha);
       if (S.shadow && C.cardAlpha > .5) { ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = u * .04; ctx.shadowOffsetY = u * .012; }
       rr(ctx, cb.x, cb.y, cb.w, cb.h, u * .05); ctx.fill(); ctx.shadowColor = 'transparent';
@@ -512,8 +633,17 @@
       ctx.font = `500 ${u * .045 * S.msg.size}px ${bf}`; ctx.fillStyle = S.msg.color; ctx.textAlign = 'center';
       ctx.fillText(S.msg.text, cb.x + cb.w / 2, cb.y - u * .03); ctx.fillStyle = C.textColor;
     }
-    const script = C.titleFmt === 'script';
-    if (script) {
+    const script = C.titleFmt === 'script', TF = C.titleFmt, tc = C.titleColor || C.textColor, cxm = cb.x + cb.w / 2;
+    const title = (txt, x, y, size, weight, align, color, font = tf) => {
+      ctx.font = `${weight} ${size}px ${font}`; ctx.textAlign = align;
+      if (C.outlineOn) { ctx.lineJoin = 'round'; ctx.strokeStyle = C.outlineColor; ctx.lineWidth = size * .14; ctx.strokeText(txt, x, y); }
+      ctx.fillStyle = color; ctx.fillText(txt, x, y); ctx.fillStyle = C.textColor;
+    };
+    if (TF === 'jpCenter') { title(`${C.month}月`, cxm, ty + u * .16, u * .18, 800, 'center', tc); ty += u * .21; }
+    else if (TF === 'yearBig') { title(String(C.year), cxm, ty + u * .05, u * .055, 400, 'center', tc); title(String(C.month), cxm, ty + u * .29, u * .24, 400, 'center', tc); ty += u * .34; }
+    else if (TF === 'yearEn') { title(String(C.year), cb.x + p, ty + u * .06, u * .065, 500, 'left', tc); title(EN[C.month - 1], cb.x + p - u * .005, ty + u * .215, u * .16, 500, 'left', tc); ty += u * .27; }
+    else if (TF === 'dual') { title(`${C.month}月`, cb.x + p * .3, ty + u * .125, u * .13, 800, 'left', tc); title(EN[C.month - 1].toUpperCase(), cb.x + cb.w - p * .3, ty + u * .115, u * .075, 600, 'right', C.accent, bf); ty += u * .17; }
+    else if (script) {
       const cxm = cb.x + cb.w / 2; ctx.textAlign = 'center';
       ctx.font = `400 ${u * .17}px ${bf}`; ctx.fillText(String(C.month), cxm, ty + u * .14);
       const mname = EN[C.month - 1]; ctx.font = `500 ${u * .125}px ${tf}`; ctx.fillText(mname, cxm, ty + u * .275);
@@ -523,36 +653,48 @@
       if (C.deco && C.deco !== 'none') { drawDeco(ctx, C.deco, cxm - mw / 2 - u * .13, ty + u * .245, u * .1, false); drawDeco(ctx, C.deco, cxm + mw / 2 + u * .13, ty + u * .245, u * .1, true); }
       ty += u * .36;
     } else {
-      ctx.textAlign = 'left'; ctx.font = `700 ${u * .13}px ${tf}`;
-      ctx.fillText(t1, cb.x + p, ty + u * .125);
+      title(t1, cb.x + p, ty + u * .125, u * .13, 700, 'left', tc);
       ctx.font = `500 ${u * .045}px ${tf}`; ctx.globalAlpha = .75;
       ctx.textAlign = 'right'; ctx.fillText(t2, cb.x + cb.w - p, ty + u * .12); ctx.globalAlpha = 1;
       ty += u * .17;
     }
-    const cw = (cb.w - 2 * p) / 7, wk = WEEK[C.weekFmt];
+    const gx = boxed ? cb.x + (TF === 'dual' ? p * .3 : p * .5) : cb.x + p, gw = boxed ? cb.x + cb.w - (TF === 'dual' ? p * .3 : p * .5) - gx : cb.w - 2 * p;
+    const cw = gw / 7, wk = WEEK[C.weekFmt], wh = u * weekH(), rh = u * rowH(), rows = cb.rows;
     const order = [...Array(7)].map((_, i) => (i + C.weekStart) % 7);
-    ctx.textAlign = 'center';
-    ctx.font = `${script ? 400 : 600} ${u * (C.weekFmt === 'en3' ? .03 : C.weekFmt === 'enCap' ? .042 : .036)}px ${bf}`;
-    order.forEach((d, i) => { ctx.fillStyle = d === 0 ? C.sunColor : d === 6 ? C.satColor : C.textColor; ctx.fillText(wk[d], cb.x + p + cw * (i + .5), ty + u * .05); });
-    ty += u * .085;
-    if (C.cardAlpha > .05) { ctx.globalAlpha = .25; ctx.fillStyle = C.textColor; ctx.fillRect(cb.x + p, ty - u * .015, cb.w - 2 * p, Math.max(1, u * .002)); ctx.globalAlpha = 1; }
+    const light = script || TF === 'yearBig' || TF === 'yearEn';
+    if (boxed) {
+      const th = wh + rows * rh, lw = Math.max(1, u * (C.grid === 'table' ? .0035 : .002));
+      ctx.fillStyle = rgba(C.cardColor, Math.max(C.cardAlpha, .01)); rr(ctx, gx, ty, gw, th, C.grid === 'table' ? u * .015 : 0); ctx.fill();
+      ctx.fillStyle = rgba(C.textColor, C.grid === 'table' ? .08 : .04); ctx.fillRect(gx, ty, gw, wh);
+      ctx.strokeStyle = rgba(C.textColor, C.grid === 'table' ? .45 : .2); ctx.lineWidth = lw; ctx.beginPath();
+      for (let i = 1; i < 7; i++) { ctx.moveTo(gx + cw * i, ty); ctx.lineTo(gx + cw * i, ty + th); }
+      for (let r = 0; r <= rows; r++) { ctx.moveTo(gx, ty + wh + rh * r); ctx.lineTo(gx + gw, ty + wh + rh * r); }
+      ctx.stroke(); rr(ctx, gx, ty, gw, th, C.grid === 'table' ? u * .015 : 0); ctx.stroke();
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const wsize = C.weekFmt === 'en3' ? (C.grid === 'planner' ? .024 : .03) : (C.weekFmt === 'enCap' || C.weekFmt === 'enLower') ? .042 : .036;
+    ctx.font = `${light ? 400 : 600} ${u * wsize}px ${bf}`;
+    order.forEach((d, i) => { ctx.fillStyle = d === 0 ? C.sunColor : d === 6 ? C.satColor : C.textColor; ctx.fillText(wk[d], gx + cw * (i + .5), ty + wh * (boxed ? .52 : .55)); });
+    ty += wh;
+    if (C.cardAlpha > .05 && !boxed) { ctx.globalAlpha = .25; ctx.fillStyle = C.textColor; ctx.fillRect(cb.x + p, ty - u * .015, cb.w - 2 * p, Math.max(1, u * .002)); ctx.globalAlpha = 1; }
     const hol = C.holidays ? holidaysJP(C.year) : new Map();
     const first = (new Date(C.year, C.month - 1, 1).getDay() - C.weekStart + 7) % 7, days = new Date(C.year, C.month, 0).getDate();
     const marks = new Set(String(C.marks).split(/[,、\s]+/).map(Number).filter(Boolean));
-    const rh = u * (script ? .1 : .115);
+    const planner = C.grid === 'planner';
     for (let d = 1; d <= days; d++) {
       const idx = first + d - 1, col = idx % 7, row = Math.floor(idx / 7), dow = (col + C.weekStart) % 7;
-      const cx = cb.x + p + cw * (col + .5), cy = ty + rh * row + rh * .5;
+      const cx = planner ? gx + cw * col + cw * .2 : gx + cw * (col + .5), cy = planner ? ty + rh * row + rh * .24 : ty + rh * row + rh * .5;
       if (marks.has(d)) {
-        ctx.fillStyle = rgba(C.markColor, .9); const s = Math.min(cw, rh) * .42;
+        ctx.fillStyle = rgba(C.markColor, .9); const s = Math.min(cw, rh) * (planner ? .22 : .42);
         if (C.markShape === 'heart') { heartPath(ctx, cx, cy + s * .2, s * 1.35); ctx.fill(); }
         else if (C.markShape === 'star') { starPath(ctx, cx, cy, s * 1.15); ctx.fill(); }
         else { ctx.beginPath(); ctx.arc(cx, cy, s, 0, 7); ctx.fill(); }
       }
       const isHol = hol.has(`${C.month}-${d}`);
-      ctx.fillStyle = marks.has(d) ? '#ffffff' : (dow === 0 || isHol) ? C.sunColor : dow === 6 ? C.satColor : C.textColor;
-      ctx.font = `${script ? 400 : 600} ${u * (script ? .056 : .05)}px ${bf}`; ctx.textBaseline = 'middle';
+      ctx.fillStyle = marks.has(d) && !planner ? '#ffffff' : (dow === 0 || isHol) ? C.sunColor : dow === 6 ? C.satColor : C.textColor;
+      ctx.font = `${light ? 400 : 600} ${u * (planner ? .036 : script ? .056 : TF === 'yearBig' ? .052 : .05)}px ${bf}`; ctx.textBaseline = 'middle';
       ctx.fillText(String(d), cx, cy + u * .003);
+      if (planner && isHol) { ctx.font = `500 ${u * .016}px "Zen Maru Gothic"`; ctx.textAlign = 'left'; ctx.fillText(hol.get(`${C.month}-${d}`), gx + cw * col + cw * .1, cy + rh * .26); ctx.textAlign = 'center'; }
     }
     ctx.restore();
   }
@@ -580,11 +722,12 @@
   function render(ctx, W, H, guide) {
     ctx.clearRect(0, 0, W, H);
     drawBackground(ctx, W, H);
+    if (S.bg.ground && S.layout !== 'split') drawGround(ctx, 0, W, H, S.bg.groundColor);
     const cb = calBox(W, H);
     const rects = slotRects(photoArea(W, H, cb), W, H);
     lastRects = rects;
     rects.forEach((r, i) => drawPhoto(ctx, r, i, W, H));
-    if (guide && rects[selected]) {
+    if (guide && rects[selected] && S.layout !== 'split') {
       const r = rects[selected], u = Math.min(W, H) / 1080;
       ctx.save(); ctx.translate(r.x + r.w / 2, r.y + r.h / 2); ctx.rotate(r.rot);
       ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 5 * u; ctx.setLineDash([16 * u, 10 * u]);
@@ -611,7 +754,7 @@
     });
   }
   function loadFonts() {
-    fontsReady = Promise.all([S.fonts.title, S.fonts.body, 'Zen Maru Gothic'].map(f => document.fonts.load(`700 40px "${f}"`, 'あ12').catch(() => {})));
+    fontsReady = Promise.all([S.fonts.title, S.fonts.body, 'Zen Maru Gothic'].flatMap(f => [400, 800].map(w => document.fonts.load(`${w} 40px "${f}"`, 'あ12Aa').catch(() => {}))));
     fontsReady.then(draw);
   }
 
@@ -654,14 +797,60 @@
     el._sync = () => el.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === get())));
   }
   chipGroup($('layouts'), LAYOUTS, () => S.layout, v => { S.layout = v; if (v === 'polaroid' && S.frame === 'none') S.frame = 'polaroid'; selected = 0; });
-  chipGroup($('themes'), Object.entries(THEMES).map(([k, t]) => [k, t.name]), () => S.theme, v => { S.theme = v; S = deepMerge(S, { blend: 'normal', snow: 0, cal: { deco: 'none', holidays: true, pos: SIZES[S.size].phone ? 'bottom' : 'right', scale: 1 } }); S = deepMerge(S, JSON.parse(JSON.stringify(THEMES[v].s))); if (!SIZES[S.size].phone && ['top', 'bottom'].includes(S.cal.pos)) S.cal.pos = 'right'; loadFonts(); });
-  Object.entries(SIZES).forEach(([k, v]) => $('size').add(new Option(v.label, k)));
+  function applyTheme(v) {
+    S.theme = v;
+    S = deepMerge(S, { blend: 'normal', snow: 0, bg: { ground: false }, cal: { deco: 'none', holidays: true, grid: 'plain', titleColor: '', outlineOn: false, weekStart: 0, pos: SIZES[S.size].phone ? 'bottom' : 'right', scale: 1 } });
+    S = deepMerge(S, JSON.parse(JSON.stringify(THEMES[v].s)));
+    if (!SIZES[S.size].phone && ['top', 'bottom'].includes(S.cal.pos)) S.cal.pos = 'right';
+    if (SIZES[S.size].phone && ['left', 'right'].includes(S.cal.pos)) S.cal.pos = 'bottom';
+    if (SIZES[S.size].phone && ['mascot', 'split'].includes(S.layout)) S.layout = 'sticker';
+    loadFonts();
+  }
+  function buildThemes() { chipGroup($('themes'), Object.entries(THEMES).filter(([, t]) => !t.dev || t.dev === S.device).map(([k, t]) => [k, t.name]), () => S.theme, applyTheme); }
+  function buildSizes() { const el = $('size'); el.innerHTML = ''; Object.entries(SIZES).filter(([, v]) => v.dev === S.device).forEach(([k, v]) => el.add(new Option(v.label, k))); }
+  function setDevice(dev) {
+    if (S.device === dev) return;
+    S.device = dev; S.size = dev === 'phone' ? 'iphone' : 'pc';
+    const t = THEMES[S.theme]; if (t && t.dev && t.dev !== dev) S.theme = dev === 'phone' ? 'vintage' : 'adult';
+    applyTheme(S.theme); buildSizes(); buildThemes(); buildTemplates(); refreshUI(); persist(); draw();
+  }
+  $('devPhone').addEventListener('click', () => setDevice('phone'));
+  $('devPc').addEventListener('click', () => setDevice('pc'));
+  function hasAlpha(img) {
+    try { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 24, 24);
+      const d = g.getImageData(0, 0, 24, 24).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 200) return true; } catch (e) {}
+    return false;
+  }
+  function loadImg(src) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = src; }); }
+  function buildTemplates() {
+    const box = $('tpls'); box.innerHTML = '';
+    TEMPLATES.filter(t => t.dev === S.device).forEach(t => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tpl';
+      b.innerHTML = `<img alt="" src="templates/thumbs/${t.files[0]}.webp" loading="lazy"><span>${t.name}</span>`;
+      b.addEventListener('click', async () => {
+        $('status').textContent = 'テンプレートを読み込んでいます…';
+        try {
+          const imgs = await Promise.all(t.files.map(f => loadImg(`templates/${f}.webp`)));
+          photos.forEach(p => { if (p.url.startsWith('blob:')) URL.revokeObjectURL(p.url); });
+          photos.length = 0; slots.length = 0; selected = 0;
+          imgs.forEach((img, k) => photos.push({ img, url: `templates/thumbs/${t.files[k]}.webp`, transparent: hasAlpha(img) }));
+          applyTheme(t.theme);
+          if (t.set) S = deepMerge(S, JSON.parse(JSON.stringify(t.set)));
+          if (t.month) { const n = new Date(); S.cal.month = t.month; S.cal.year = t.month < n.getMonth() + 1 ? n.getFullYear() + 1 : n.getFullYear(); }
+          loadFonts(); renderThumbs(); refreshUI(); persist(); draw();
+          $('status').textContent = `「${t.name}」を読み込みました。`;
+        } catch (e) { $('status').textContent = 'テンプレートを読み込めませんでした。通信状況を確かめて、もう一度お試しください。'; }
+      });
+      box.appendChild(b);
+    });
+  }
+  buildSizes(); buildThemes(); buildTemplates();
   for (let m = 1; m <= 12; m++) $('month').add(new Option(`${m}月`, m));
   FONTS.forEach(([f, l]) => { $('fontTitle').add(new Option(l, f)); $('fontBody').add(new Option(l, f)); });
 
   // bindings: [id, getter, setter, type]
   const B = [
-    ['size', () => S.size, v => { S.size = v; if (!SIZES[v].phone && ['top', 'bottom'].includes(S.cal.pos)) S.cal.pos = 'right'; if (SIZES[v].phone && ['left', 'right'].includes(S.cal.pos)) S.cal.pos = 'bottom'; }],
+    ['size', () => S.size, v => { S.size = v; S.device = SIZES[v].dev; if (!SIZES[v].phone && ['top', 'bottom'].includes(S.cal.pos)) S.cal.pos = 'right'; if (SIZES[v].phone && ['left', 'right'].includes(S.cal.pos)) S.cal.pos = 'bottom'; }],
     ['photoArea', () => S.photoArea, v => S.photoArea = v], ['margin', () => S.margin, v => S.margin = +v], ['gap', () => S.gap, v => S.gap = +v],
     ['radius', () => S.radius, v => S.radius = +v], ['frame', () => S.frame, v => S.frame = v], ['shadow', () => S.shadow ? '1' : '0', v => S.shadow = v === '1'],
     ['bgType', () => S.bg.type, v => S.bg.type = v], ['pattern', () => S.bg.pattern, v => { S.bg.pattern = v; S.bg.type = 'pattern'; }],
@@ -675,10 +864,18 @@
     ['marks', () => S.cal.marks, v => S.cal.marks = v], ['markShape', () => S.cal.markShape, v => S.cal.markShape = v], ['markColor', () => S.cal.markColor, v => S.cal.markColor = v],
     ['fontTitle', () => S.fonts.title, v => { S.fonts.title = v; loadFonts(); }], ['fontBody', () => S.fonts.body, v => { S.fonts.body = v; loadFonts(); }],
     ['msg', () => S.msg.text, v => S.msg.text = v], ['msgPos', () => S.msg.pos, v => S.msg.pos = v], ['msgColor', () => S.msg.color, v => S.msg.color = v],
-    ['msgSize', () => S.msg.size, v => S.msg.size = +v], ['snow', () => S.snow, v => S.snow = +v], ['blend', () => S.blend, v => S.blend = v], ['deco', () => S.cal.deco, v => S.cal.deco = v], ['guide', () => S.guide ? '1' : '0', v => S.guide = v === '1'],
+    ['msgSize', () => S.msg.size, v => S.msg.size = +v], ['snow', () => S.snow, v => S.snow = +v], ['blend', () => S.blend, v => S.blend = v], ['deco', () => S.cal.deco, v => S.cal.deco = v],
+    ['grid', () => S.cal.grid, v => S.cal.grid = v], ['titleColor', () => S.cal.titleColor || S.cal.textColor, v => S.cal.titleColor = v],
+    ['accentColor', () => S.cal.accent, v => S.cal.accent = v], ['outlineOn', () => S.cal.outlineOn ? '1' : '0', v => S.cal.outlineOn = v === '1'],
+    ['outlineColor', () => S.cal.outlineColor, v => S.cal.outlineColor = v],
+    ['ground', () => S.bg.ground ? '1' : '0', v => S.bg.ground = v === '1'], ['groundColor', () => S.bg.groundColor, v => S.bg.groundColor = v], ['guide', () => S.guide ? '1' : '0', v => S.guide = v === '1'],
   ];
   B.forEach(([id, get, set]) => { const el = $(id); el.addEventListener('input', () => { set(el.value); persist(); draw(); if (id === 'size') refreshUI(); }); });
-  function refreshUI() { B.forEach(([id, get]) => { const el = $(id); if (document.activeElement !== el) el.value = get(); }); $('layouts')._sync(); $('themes')._sync(); syncZoom(); }
+  function refreshUI() {
+    B.forEach(([id, get]) => { const el = $(id); if (document.activeElement !== el) el.value = get(); });
+    $('layouts')._sync(); $('themes')._sync(); syncZoom();
+    $('devPhone').setAttribute('aria-pressed', String(S.device === 'phone')); $('devPc').setAttribute('aria-pressed', String(S.device === 'pc'));
+  }
   function syncZoom() { const sl = slots[selected]; $('zoom').value = sl ? sl.zoom : 1; }
   $('zoom').addEventListener('input', () => { const sl = slots[selected] || (slots[selected] = { zoom: 1, ox: 0, oy: 0 }); sl.zoom = +$('zoom').value; draw(); });
   $('resetSlot').addEventListener('click', () => { slots[selected] = { zoom: 1, ox: 0, oy: 0 }; syncZoom(); draw(); });
@@ -687,7 +884,7 @@
   $('files').addEventListener('change', e => {
     const fs = [...e.target.files]; let left = fs.length;
     fs.forEach(f => { const url = URL.createObjectURL(f), img = new Image();
-      img.onload = () => { photos.push({ img, url }); if (--left === 0) { renderThumbs(); draw(); } };
+      img.onload = () => { photos.push({ img, url, transparent: hasAlpha(img) }); if (--left === 0) { renderThumbs(); draw(); } };
       img.onerror = () => { if (--left === 0) { renderThumbs(); draw(); } }; img.src = url; });
     e.target.value = '';
   });
@@ -699,7 +896,7 @@
       const [l, r, x] = d.querySelectorAll('button');
       l.onclick = () => { if (i > 0) { [photos[i - 1], photos[i]] = [photos[i], photos[i - 1]]; renderThumbs(); draw(); } };
       r.onclick = () => { if (i < photos.length - 1) { [photos[i + 1], photos[i]] = [photos[i], photos[i + 1]]; renderThumbs(); draw(); } };
-      x.onclick = () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); renderThumbs(); draw(); };
+      x.onclick = () => { if (p.url.startsWith('blob:')) URL.revokeObjectURL(p.url); photos.splice(i, 1); renderThumbs(); draw(); };
       box.appendChild(d);
     });
   }
