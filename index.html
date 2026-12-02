@@ -140,7 +140,7 @@
         <select id="bgType"><option value="solid">単色</option><option value="gradient">グラデーション</option><option value="pattern">柄</option></select></div>
       <div class="row"><label for="pattern">柄</label><select id="pattern">
         <option value="dots">ドット</option><option value="stripes">ストライプ</option><option value="check">ギンガムチェック</option>
-        <option value="grid">方眼</option><option value="flowers">小花</option><option value="stars">星</option><option value="hearts">ハート</option><option value="paper">紙の質感</option><option value="kraft">クラフト紙</option><option value="sparkles">キラキラ</option></select></div>
+        <option value="grid">方眼</option><option value="flowers">小花</option><option value="stars">星</option><option value="hearts">ハート</option><option value="paper">紙の質感</option><option value="kraft">クラフト紙</option><option value="sparkles">キラキラ</option><option value="newyear">お正月モチーフ</option><option value="snowflakes">雪の結晶</option></select></div>
       <div class="row"><label for="ground">地面の帯</label><select id="ground"><option value="0">なし</option><option value="1">あり</option></select><input id="groundColor" type="color" aria-label="地面の色"></div>
       <div class="row"><label>色</label><input id="bg1" type="color" aria-label="背景色1"><input id="bg2" type="color" aria-label="背景色2"></div>
       <div class="row"><label for="snow">雪</label><input id="snow" type="range" min="0" max="3" step="0.1"></div>
@@ -291,6 +291,14 @@
       bg: { type: 'pattern', c1: '#ffffff', c2: '#2f4f86', pattern: 'stripes', pscale: 1 },
       cal: { titleFmt: 'en', grid: 'plain', weekFmt: 'en', cardColor: '#ffffff', cardAlpha: 0.95, textColor: '#1f3560', titleColor: '#1f3560', sunColor: '#d9443f', satColor: '#2f6fd0', markShape: 'star', markColor: '#d9443f' },
       fonts: { title: 'Josefin Sans', body: 'Josefin Sans' }, msg: { color: '#1f3560' } } },
+    shogatsu: { name: 'お正月', s: { layout: '1', frame: 'white', radius: 2, margin: 7, gap: 2, shadow: true, photoArea: 'avoid',
+      bg: { type: 'pattern', c1: '#f8f0e0', c2: '#c8382e', pattern: 'newyear', pscale: 1 },
+      cal: { titleFmt: 'jp', grid: 'plain', weekFmt: 'jp', cardColor: '#fffbf3', cardAlpha: 0.94, textColor: '#3a2a22', titleColor: '#b8312a', sunColor: '#c8382e', satColor: '#2f5d8a', markShape: 'circle', markColor: '#e2b23c', deco: 'flowers' },
+      fonts: { title: 'Kaisei Decol', body: 'Shippori Mincho' }, msg: { color: '#3a2a22' } } },
+    winter: { name: '冬', s: { layout: 'sticker', frame: 'none', radius: 0, margin: 5, gap: 2, shadow: false, photoArea: 'avoid', snow: 0.35,
+      bg: { type: 'pattern', c1: '#d9ebf6', c2: '#ffffff', pattern: 'snowflakes', pscale: 1 },
+      cal: { titleFmt: 'script', grid: 'plain', weekFmt: 'enCap', scale: 0.8, cardColor: '#ffffff', cardAlpha: 0.72, textColor: '#35506b', titleColor: '#35506b', sunColor: '#d0545a', satColor: '#3f78b8', markShape: 'star', markColor: '#8fbfe0', deco: 'stars' },
+      fonts: { title: 'Dancing Script', body: 'Josefin Sans' }, msg: { color: '#35506b' } } },
     wa: { name: '和モダン', s: { layout: '2h', frame: 'white', radius: 1, margin: 5, gap: 2, shadow: true, photoArea: 'avoid',
       bg: { type: 'pattern', c1: '#f3eadb', c2: '#b39a72', pattern: 'paper', pscale: 1 },
       cal: { titleFmt: 'jp', grid: 'plain', weekFmt: 'jp', cardColor: '#fffaf1', cardAlpha: 0.92, textColor: '#3a2a22', sunColor: '#c0392b', satColor: '#2f5d8a', markShape: 'circle', markColor: '#c0392b' },
@@ -305,11 +313,15 @@
     { name: 'ポップな表', dev: 'phone', files: ['tpl-02-poodle'], theme: 'tableRed' },
     { name: '2匹のプードル', dev: 'phone', files: ['tpl-04-poodles'], theme: 'handMini', set: { bg: { c1: '#dcebf3' }, cal: { sunColor: '#e5484d', satColor: '#2f6fd0' } } },
     { name: 'クラフト紙レトロ', dev: 'phone', files: ['tpl-01-animals'], theme: 'kraft' },
-    { name: '初詣', dev: 'phone', files: ['tpl-06-hatsumode-a', 'tpl-07-hatsumode-b'], theme: 'wa', set: { layout: '2h' }, month: 1 },
+    { name: '初詣', dev: 'phone', files: ['tpl-06-hatsumode-a', 'tpl-07-hatsumode-b'], theme: 'shogatsu', set: { layout: '2h' }, month: 1 },
+    { name: '冬のおさんぽ', dev: 'phone', files: ['tpl-11-winter-pug'], theme: 'winter', month: 1 },
+    { name: '雪の街', dev: 'phone', files: ['tpl-12-winter-girl'], theme: 'winter', set: { bg: { c1: '#e3eef7' } }, month: 2 },
     { name: 'クリスマス', dev: 'phone', files: ['tpl-10-xmas-poodles'], theme: 'xmas', month: 12 },
     { name: '柴犬の手帳', dev: 'pc', files: ['tpl-03-shiba'], theme: 'planner' },
     { name: 'カフェの午後', dev: 'pc', files: ['tpl-05-cafe-girl'], theme: 'split' },
-    { name: '初詣', dev: 'pc', files: ['tpl-08-hatsumode-c', 'tpl-09-hatsumode-d'], theme: 'wa', set: { layout: '2v', margin: 4, cal: { pos: 'right', scale: 1.05 } }, month: 1 },
+    { name: '冬のおさんぽ', dev: 'pc', files: ['tpl-11-winter-pug'], theme: 'winter', set: { cal: { scale: 1 } }, month: 1 },
+    { name: '雪の街', dev: 'pc', files: ['tpl-12-winter-girl'], theme: 'winter', set: { cal: { scale: 1 } }, month: 2 },
+    { name: '初詣', dev: 'pc', files: ['tpl-08-hatsumode-c', 'tpl-09-hatsumode-d'], theme: 'shogatsu', set: { layout: '2v', margin: 4, cal: { pos: 'right', scale: 1.05 } }, month: 1 },
     { name: 'クリスマス', dev: 'pc', files: ['tpl-10-xmas-poodles'], theme: 'split', set: { bg: { c1: '#faf5ee', ground: false }, cal: { sunColor: '#b3362d', titleColor: '#5a1414', textColor: '#3a2a22' } }, month: 12 },
     { name: '手帳（プードル）', dev: 'pc', files: ['tpl-02-poodle'], theme: 'planner', set: { bg: { c1: '#f3f6f8', groundColor: '#c8d9c2' }, cal: { titleColor: '#4f6b78', accent: '#e58aa0', textColor: '#4f5b60' } } },
   ];
@@ -452,6 +464,75 @@
     ctx.closePath();
   }
 
+  // ---- お正月モチーフ（門松・しめ飾り・鏡もち・羽子板）----
+  const NY = { line: '#4a3428', straw: '#d8b26e', strawD: '#b08840', green: '#5f9a4b', greenD: '#3f6e34', pine: '#2f5d3a', red: '#c8382e', orange: '#f0962e', mochi: '#fffaf0', wood: '#e9c88e', gold: '#e2b23c', pink: '#f2a0a8' };
+  function nyStroke(ctx, s) { ctx.strokeStyle = NY.line; ctx.lineWidth = s * .028; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; }
+  function nyFill(ctx, c, s) { ctx.fillStyle = c; ctx.fill(); nyStroke(ctx, s); ctx.stroke(); }
+  function nyPine(ctx, x, y, s) {
+    ctx.fillStyle = NY.pine; for (let k = 0; k < 9; k++) { const a = -Math.PI + k * Math.PI / 8; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * s * .1, y + Math.sin(a) * s * .1, s * .1, s * .022, a, 0, 7); ctx.fill(); }
+  }
+  function nyUme(ctx, x, y, r, c) {
+    ctx.fillStyle = c; for (let k = 0; k < 5; k++) { const a = k * 1.2566 - 1.57; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * .55, y + Math.sin(a) * r * .55, r * .5, 0, 7); ctx.fill(); }
+    ctx.fillStyle = NY.gold; ctx.beginPath(); ctx.arc(x, y, r * .22, 0, 7); ctx.fill();
+  }
+  function nyOrange(ctx, x, y, r, s) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); nyFill(ctx, NY.orange, s);
+    ctx.beginPath(); ctx.ellipse(x + r * .55, y - r * .95, r * .55, r * .22, -.5, 0, 7); nyFill(ctx, NY.green, s);
+  }
+  function drawKadomatsu(ctx, s) {
+    const hs = [1.0, .8, .66], xs = [0, -.17, .17];
+    [1, 2, 0].forEach(i => {
+      const x = xs[i] * s, w = s * .13, top = -hs[i] * s, cut = w * .9;
+      ctx.beginPath(); ctx.moveTo(x - w / 2, 0); ctx.lineTo(x - w / 2, top + cut); ctx.lineTo(x + w / 2, top); ctx.lineTo(x + w / 2, 0); ctx.closePath(); nyFill(ctx, NY.green, s);
+      ctx.beginPath(); ctx.ellipse(x, top + cut / 2, w * .44, cut * .5, -Math.atan2(cut, w), 0, 7); nyFill(ctx, '#eee8b8', s);
+      ctx.strokeStyle = NY.greenD; ctx.lineWidth = s * .02; ctx.beginPath(); ctx.moveTo(x - w / 2, top * .45); ctx.lineTo(x + w / 2, top * .45); ctx.stroke();
+    });
+    nyPine(ctx, -s * .2, -s * .12, s * 1.1); nyPine(ctx, s * .2, -s * .1, s * 1.1);
+    ctx.fillStyle = NY.red; [[-.05, -.16], [.0, -.13], [.05, -.17]].forEach(([a, b]) => { ctx.beginPath(); ctx.arc(a * s, b * s, s * .025, 0, 7); ctx.fill(); });
+    ctx.beginPath(); ctx.moveTo(-s * .3, -s * .06); ctx.lineTo(s * .3, -s * .06); ctx.lineTo(s * .26, s * .32); ctx.lineTo(-s * .26, s * .32); ctx.closePath(); nyFill(ctx, NY.straw, s);
+    ctx.strokeStyle = NY.strawD; ctx.lineWidth = s * .03; [.06, .22].forEach(y => { ctx.beginPath(); ctx.moveTo(-s * .29, y * s); ctx.lineTo(s * .29, y * s); ctx.stroke(); });
+  }
+  function drawShimekazari(ctx, s) {
+    ctx.lineWidth = s * .12; ctx.strokeStyle = NY.straw; ctx.beginPath(); ctx.arc(0, -s * .12, s * .3, 0, 7); ctx.stroke();
+    ctx.strokeStyle = NY.strawD; ctx.lineWidth = s * .018;
+    for (let k = 0; k < 18; k++) { const a = k / 18 * 7, r1 = s * .25, r2 = s * .35; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r1, -s * .12 + Math.sin(a) * r1); ctx.lineTo(Math.cos(a + .25) * r2, -s * .12 + Math.sin(a + .25) * r2); ctx.stroke(); }
+    nyStroke(ctx, s); ctx.beginPath(); ctx.arc(0, -s * .12, s * .36, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -s * .12, s * .24, 0, 7); ctx.stroke();
+    ctx.strokeStyle = NY.straw; ctx.lineWidth = s * .03; for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(k * s * .03, s * .2); ctx.lineTo(k * s * .045, s * .5); ctx.stroke(); }
+    [-1, 1].forEach(d => { ctx.beginPath(); const x0 = d * s * .14; ctx.moveTo(x0, s * .2); ctx.lineTo(x0 + d * s * .07, s * .28); ctx.lineTo(x0, s * .36); ctx.lineTo(x0 + d * s * .07, s * .44); ctx.lineTo(x0 + d * s * .03, s * .48); ctx.lineTo(x0 - d * s * .04, s * .44); ctx.lineTo(x0 + d * .03 * s, s * .36); ctx.lineTo(x0 - d * s * .04, s * .28); ctx.closePath(); nyFill(ctx, '#ffffff', s); });
+    ctx.beginPath(); ctx.moveTo(0, s * .2); ctx.arc(0, s * .2, s * .2, -2.4, -.74); ctx.closePath(); nyFill(ctx, NY.red, s);
+    ctx.fillStyle = '#ffffff'; for (let k = 0; k < 3; k++) { const a = -2.2 + k * .55; ctx.beginPath(); ctx.moveTo(0, s * .2); ctx.lineTo(Math.cos(a) * s * .19, s * .2 + Math.sin(a) * s * .19); ctx.lineTo(Math.cos(a + .2) * s * .19, s * .2 + Math.sin(a + .2) * s * .19); ctx.closePath(); ctx.fill(); }
+    nyOrange(ctx, 0, s * .2, s * .1, s);
+  }
+  function drawKagamimochi(ctx, s) {
+    ctx.beginPath(); ctx.moveTo(-s * .32, s * .02); ctx.lineTo(s * .32, s * .02); ctx.lineTo(s * .26, s * .3); ctx.lineTo(-s * .26, s * .3); ctx.closePath(); nyFill(ctx, NY.wood, s);
+    ctx.beginPath(); ctx.ellipse(0, s * .18, s * .07, s * .06, 0, 0, 7); nyFill(ctx, '#d9b27a', s);
+    ctx.beginPath(); ctx.moveTo(-s * .36, s * .02); ctx.lineTo(0, -s * .06); ctx.lineTo(s * .36, s * .02); ctx.lineTo(0, s * .08); ctx.closePath(); nyFill(ctx, '#ffffff', s);
+    ctx.beginPath(); ctx.ellipse(0, -s * .06, s * .3, s * .12, 0, 0, 7); nyFill(ctx, NY.mochi, s);
+    ctx.beginPath(); ctx.ellipse(0, -s * .2, s * .22, s * .1, 0, 0, 7); nyFill(ctx, NY.mochi, s);
+    nyOrange(ctx, 0, -s * .34, s * .09, s);
+  }
+  function drawHagoita(ctx, s) {
+    ctx.save(); ctx.rotate(-.25);
+    ctx.beginPath(); ctx.moveTo(-s * .05, s * .5); ctx.lineTo(-s * .05, s * .22); ctx.quadraticCurveTo(-s * .2, s * .14, -s * .19, -s * .2);
+    ctx.quadraticCurveTo(-s * .18, -s * .44, 0, -s * .46); ctx.quadraticCurveTo(s * .18, -s * .44, s * .19, -s * .2); ctx.quadraticCurveTo(s * .2, s * .14, s * .05, s * .22); ctx.lineTo(s * .05, s * .5); ctx.closePath(); nyFill(ctx, NY.wood, s);
+    ctx.beginPath(); ctx.moveTo(-s * .15, s * .1); ctx.quadraticCurveTo(-s * .16, -s * .4, 0, -s * .4); ctx.quadraticCurveTo(s * .16, -s * .4, s * .15, s * .1); ctx.closePath(); nyFill(ctx, NY.red, s);
+    nyUme(ctx, -s * .04, -s * .22, s * .07, '#ffffff'); nyUme(ctx, s * .06, -s * .04, s * .05, NY.pink);
+    ctx.strokeStyle = NY.gold; ctx.lineWidth = s * .02; ctx.beginPath(); ctx.moveTo(-s * .14, s * .06); ctx.quadraticCurveTo(0, -s * .06, s * .14, s * .06); ctx.stroke();
+    ctx.restore();
+    const hx = s * .3, hy = -s * .32;
+    [['#e8463c', -2.0], ['#f2c230', -1.57], ['#4f8fd0', -1.14]].forEach(([c, a]) => { ctx.beginPath(); ctx.ellipse(hx + Math.cos(a) * s * .07, hy + Math.sin(a) * s * .07, s * .07, s * .028, a, 0, 7); nyFill(ctx, c, s); });
+    ctx.beginPath(); ctx.arc(hx, hy, s * .035, 0, 7); nyFill(ctx, '#222222', s);
+  }
+  function drawSnowflake(ctx, x, y, r, rot) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.2, r * .09);
+    for (let k = 0; k < 6; k++) {
+      ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+      [.45, .72].forEach((t, j) => { const b = r * (j ? .22 : .3); ctx.moveTo(0, -r * t); ctx.lineTo(-b * .8, -r * t - b * .7); ctx.moveTo(0, -r * t); ctx.lineTo(b * .8, -r * t - b * .7); });
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, r * .13, 0, 7); ctx.fill(); ctx.restore();
+  }
+
   function drawBackground(ctx, W, H) {
     const { type, c1, c2, pattern, pscale } = S.bg;
     if (type === 'gradient') { const g = ctx.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); return; }
@@ -492,6 +573,25 @@
         else if (k < .8) { ctx.beginPath(); ctx.arc(x, y, (3 + r() * 3) * u, 0, 7); ctx.fill(); }
         else { ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(x - 8 * u, y); ctx.lineTo(x + 8 * u, y); ctx.moveTo(x, y - 8 * u); ctx.lineTo(x, y + 8 * u); ctx.stroke(); }
       }
+    } else if (pattern === 'newyear') {
+      const motifs = [drawKadomatsu, drawShimekazari, drawKagamimochi, drawHagoita], step = 300 * u;
+      let n = 0;
+      for (let y = step * .5, row = 0; y < H + step * .5; y += step, row++) for (let x = (row % 2 ? step : step * .5); x < W + step * .5; x += step, n++) {
+        const sc = (165 + r() * 30) * u; ctx.save(); ctx.translate(x + (r() - .5) * step * .18, y + (r() - .5) * step * .18); ctx.rotate((r() - .5) * .3);
+        ctx.globalAlpha = .95; motifs[(n + row) % 4](ctx, sc); ctx.restore();
+      }
+      ctx.globalAlpha = .9;
+      for (let y = 0, row = 0; y < H + step; y += step, row++) for (let x = (row % 2 ? step * .5 : 0); x < W + step; x += step) {
+        nyUme(ctx, x + (r() - .5) * 40 * u, y + (r() - .5) * 40 * u, (14 + r() * 8) * u, r() < .5 ? NY.pink : c2);
+        ctx.fillStyle = NY.gold; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(x + (r() - .5) * 120 * u, y + (r() - .5) * 120 * u, (3 + r() * 4) * u, 0, 7); ctx.fill(); }
+      }
+    } else if (pattern === 'snowflakes') {
+      ctx.strokeStyle = c2; ctx.fillStyle = c2;
+      for (let i = 0; i < W * H / (24000 * u * u); i++) {
+        const big = r() < .3; ctx.globalAlpha = big ? .75 + r() * .25 : .35 + r() * .4;
+        drawSnowflake(ctx, r() * W, r() * H, (big ? 34 + r() * 30 : 12 + r() * 14) * u, r() * 1.05);
+      }
+      ctx.globalAlpha = .7; for (let i = 0; i < W * H / (9000 * u * u); i++) { ctx.beginPath(); ctx.arc(r() * W, r() * H, (2 + r() * 3.5) * u, 0, 7); ctx.fill(); }
     } else if (pattern === 'kraft') {
       for (let i = 0; i < 260; i++) { ctx.globalAlpha = .04; ctx.fillStyle = r() < .8 ? c2 : '#e9c9a0'; ctx.beginPath(); ctx.arc(r() * W, r() * H, (60 + r() * 220) * u, 0, 7); ctx.fill(); }
       ctx.lineWidth = Math.max(1, 1.4 * u);
